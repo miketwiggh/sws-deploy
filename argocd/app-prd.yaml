@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: sws-prd
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: 'https://github.com/miketwiggh/sws-deploy.git'
+    targetRevision: main
+    path: charts/simple-web-server
+    helm:
+      valueFiles:
+        - ../../envs/prd/values.yaml
+  destination:
+    server: 'https://kubernetes.default.svc'
+    namespace: sws
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
